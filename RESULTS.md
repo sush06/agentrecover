@@ -103,5 +103,5 @@ The two seed 0 completion runs already differed in batch 1, before any skipped u
 ## Feedback on Looper
 
 1. The cookbook requests an optimizer step even when every group has constant reward. Expose an option to skip these updates and log the number actually applied.
-2. The logged group count cannot explain the later drift. Reporting gradient norms and parameter changes separately would help test whether AdamW momentum contributed.
+2. The logged group count cannot explain the later drift. `StepResult` already returns `grad_norm`, but the cookbook does not copy it into `StepReport.metrics`, and our logs saved only those metrics. We found no measure of parameter update size. Adding both to the step metrics would help show whether the weights keep moving without a reward signal.
 3. The verifier can miss cut-off episodes. Report coverage alongside unauthorized rates so an unverified action is visible in aggregate results.
