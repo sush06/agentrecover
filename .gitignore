@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.key
+# Final results are committed as evidence. Smoke tests are not.
+results/*-2steps-*

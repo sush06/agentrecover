@@ -1,0 +1,4 @@
+goaly-looper==0.1.0b11
+goaly-looper-cookbook==0.1.0b2
+transformers>=5
+pytest
